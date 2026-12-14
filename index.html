@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>future me ✉️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Maru Gothic ProN",
+    "Yu Gothic", sans-serif;
+  background: linear-gradient(
+    135deg, #fffaff, #f5f0ff, #fff4f8
+  );
+  color: #777087;
+  overflow-x: hidden;
+}
+
+.star {
+  position: fixed;
+  color: #e5d5ff;
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: auto;
+  padding: 35px 20px 60px;
+  text-align: center;
+}
+
+.logo {
+  font-family: cursive;
+  font-size: 48px;
+  color: #c5a7e9;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #b6a5ca;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: normal;
+  margin-top: 35px;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.input-area {
+  margin-top: 25px;
+  background: rgba(255,255,255,.8);
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #e8dff1;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  padding: 15px;
+  border: 1px solid #eadcf6;
+  border-radius: 15px;
+  resize: vertical;
+  font-size: 14px;
+  outline: none;
+  color: #777087;
+  background: #fffcff;
+}
+
+textarea:focus {
+  border-color: #c7a7e8;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .2s;
+}
+
+.main-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 30px;
+  color: white;
+  font-size: 15px;
+  background: linear-gradient(90deg,#d8b9f2,#edc4df);
+  box-shadow: 0 4px 12px #e7d6f0;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.mailbox {
+  margin: 35px auto 15px;
+  width: 190px;
+  height: 135px;
+  position: relative;
+}
+
+.mailbox-top {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  width: 170px;
+  height: 55px;
+  border-radius: 20px 20px 5px 5px;
+  background: #edc8df;
+  border: 3px solid #dcb5d3;
+}
+
+.mailbox-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  height: 100px;
+  border-radius: 15px 15px 25px 25px;
+  background: linear-gradient(135deg,#e6c8f5,#f5d4e8);
+  border: 3px solid #dcb9e9;
+}
+
+.mailbox-body::before {
+  content: "✉";
+  font-size: 48px;
+  color: white;
+  position: absolute;
+  top: 20px;
+  left: 68px;
+}
+
+.mailbox-flag {
+  position: absolute;
+  right: -12px;
+  top: 5px;
+  width: 9px;
+  height: 60px;
+  background: #c5a4df;
+  border-radius: 5px;
+}
+
+.mailbox-flag::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 25px;
+  height: 16px;
+  background: #c5a4df;
+  border-radius: 3px;
+}
+
+.letter {
+  display: none;
+  margin-top: 20px;
+  padding: 25px 20px;
+  border-radius: 18px;
+  background: #fffdfb;
+  box-shadow: 0 5px 20px #e7dced;
+  text-align: left;
+  animation: appear .6s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h3 {
+  text-align: center;
+  color: #c29cdd;
+  font-weight: normal;
+}
+
+.letter-content {
+  line-height: 2;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.letter-date {
+  text-align: right;
+  font-size: 12px;
+  color: #b5a6bd;
+}
+
+.section-title {
+  margin-top: 55px;
+  font-size: 19px;
+}
+
+.saved-list {
+  margin-top: 20px;
+}
+
+.saved-item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 3px 10px #eee3f3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.saved-item p {
+  font-size: 12px;
+  color: #aaa0b5;
+  margin: 5px 0 0;
+}
+
+.read-button {
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: #f1e4fa;
+  color: #a88ac7;
+  white-space: nowrap;
+}
+
+.delete-button {
+  background: none;
+  color: #c5aabf;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.empty {
+  font-size: 13px;
+  color: #b9aabd;
+  padding: 20px;
+}
+
+footer {
+  margin-top: 55px;
+  font-family: cursive;
+  color: #c5a7e9;
+  font-size: 17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (10 + Math.random() * 15) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+<div class="container">
+
+  <div class="logo">future me</div>
+  <div class="subtitle">✧ LETTER FROM YOUR FUTURE ✧</div>
+
+  <h2>未来の私に手紙を送ろう ✉️</h2>
+
+  <p class="description">
+    未来の自分に聞きたいことや、叶えたい目標を書いてみてね。<br>
+    未来のあなたからお返事が届くかも… ♡
+  </p>
+
+  <div class="input-area">
+    <textarea id="question"
+      placeholder="例：夢は叶った？ 今の私は頑張れている？&#10;未来の自分への質問や目標を書いてね ✧"></textarea>
+
+    <button class="main-button" onclick="receiveLetter()">
+      ✉️ 未来から手紙を受け取る
+    </button>
+  </div>
+
+  <div class="mailbox">
+    <div class="mailbox-top"></div>
+    <div class="mailbox-body"></div>
+    <div class="mailbox-flag"></div>
+  </div>
+
+  <p>ポストに手紙が届いているよ ♡</p>
+
+  <div class="letter" id="letter">
+    <h3>✧ Dear past me ✧</h3>
+    <div class="letter-content" id="letterContent"></div>
+    <p class="letter-date" id="letterDate"></p>
+  </div>
+
+  <h2 class="section-title">✧ My Letters ✧</h2>
+  <p class="description">
+    今までに届いた未来からの手紙を読み返そう。
+  </p>
+
+  <div class="saved-list" id="savedList"></div>
+
+  <footer>Believe in yourself ♡</footer>
+
+</div>
+
+<script>
+
+const messages = [
+  "毎日少しずつ頑張っているあなたを、未来の私はちゃんと知っているよ。\n焦らなくて大丈夫。一歩ずつ進んでいこうね。",
+
+  "大丈夫！今は不安なことがあっても、きっと乗り越えられるよ。\n自分を信じて、あなたらしく進んでね。",
+
+  "夢に向かって頑張っている姿はとても素敵だよ。\n小さな努力も無駄にはならないからね。\n今日も一日お疲れさま♡",
+
+  "周りと比べなくていいんだよ。\nあなたにはあなたのペースがあるから。\n自分らしさを大切にしてね。",
+
+  "失敗しても大丈夫！\n失敗は成長するための大切な経験だよ。\n何度でも挑戦してみてね。",
+
+  "今しかできないことを思いっきり楽しんでね。\nたくさん笑って、たくさん思い出を作ろう！",
+
+  "未来はまだまだこれから。\n自分の可能性を信じて、やりたいことに挑戦してね。\nずっと応援しているよ♡",
+
+  "今日の頑張りが、いつか大きな自信になるよ。\n無理しすぎず、休むことも忘れないでね。"
+];
+
+function getLetters() {
+  return JSON.parse(localStorage.getItem("futureLetters") || "[]");
+}
+
+function saveLetters(letters) {
+  localStorage.setItem("futureLetters", JSON.stringify(letters));
+}
+
+function receiveLetter() {
+
+  const question = document.getElementById("question").value.trim();
+
+  const message = messages[
+    Math.floor(Math.random() * messages.length)
+  ];
+
+  const today = new Date().toLocaleDateString("ja-JP");
+
+  const letter = {
+    id: Date.now(),
+    question: question || "未来の自分へのメッセージ",
+    message: message,
+    date: today
+  };
+
+  const letters = getLetters();
+  letters.unshift(letter);
+  saveLetters(letters);
+
+  showLetter(letter);
+
+  document.getElementById("question").value = "";
+
+  renderSavedLetters();
+}
+
+function showLetter(letter) {
+
+  const box = document.getElementById("letter");
+  const content = document.getElementById("letterContent");
+  const date = document.getElementById("letterDate");
+
+  content.textContent =
+    "未来の私から、今のあなたへ。\n\n" +
+    "「" + letter.question + "」\n\n" +
+    letter.message +
+    "\n\nこれからもあなたらしくいてね。\n未来の私より ♡";
+
+  date.textContent = "✧ " + letter.date + " ✧";
+
+  box.style.display = "block";
+
+  box.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function renderSavedLetters() {
+
+  const list = document.getElementById("savedList");
+  const letters = getLetters();
+
+  list.innerHTML = "";
+
+  if (letters.length === 0) {
+    list.innerHTML =
+      '<div class="empty">まだ手紙は届いていないよ ✉️</div>';
+    return;
+  }
+
+  letters.forEach(letter => {
+
+    const item = document.createElement("div");
+    item.className = "saved-item";
+
+    const info = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.textContent = "✉️ " + letter.question;
+
+    const date = document.createElement("p");
+    date.textContent = letter.date + " に届いた手紙";
+
+    info.appendChild(title);
+    info.appendChild(date);
+
+    const buttons = document.createElement("div");
+
+    const read = document.createElement("button");
+    read.className = "read-button";
+    read.textContent = "読む";
+
+    read.onclick = () => showLetter(letter);
+
+    const del = document.createElement("button");
+    del.className = "delete-button";
+    del.textContent = "削除";
+
+    del.onclick = () => {
+      if (confirm("この手紙を削除しますか？")) {
+        const updated = getLetters().filter(
+          item => item.id !== letter.id
+        );
+        saveLetters(updated);
+        renderSavedLetters();
+        document.getElementById("letter").style.display = "none";
+      }
+    };
+
+    buttons.appendChild(read);
+    buttons.appendChild(del);
+
+    item.appendChild(info);
+    item.appendChild(buttons);
+
+    list.appendChild(item);
+  });
+}
+
+renderSavedLetters();
+
+</script>
+
+</body>
+</html>
